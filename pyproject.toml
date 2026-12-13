@@ -1,0 +1,55 @@
+[project]
+name = "fournil-sandbox"
+version = "0.1.0"
+description = "Sample command-line tool for fournil's end-to-end tests"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = [
+    "LICENSE",
+]
+authors = [
+    { name = "Guillaume Leroy", email = "gleroy@therealm.tech" },
+]
+requires-python = ">=3.13"
+dependencies = [
+    "typer>=0.29.3",
+]
+
+[project.scripts]
+fournil-sandbox = "fournil_sandbox.cli:app"
+
+[build-system]
+requires = [
+    "uv_build>=0.13.15,<0.14",
+]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "N",
+    "UP",
+    "B",
+    "SIM",
+]
+
+[tool.pyright]
+venvPath = "."
+venv = ".venv"
+
+[tool.coverage.run]
+branch = true
+source = [
+    "fournil_sandbox",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
