@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+version: '3'
+
+set:
+  - errexit
+  - nounset
+  - pipefail
+
+tasks:
+  default:
+    cmds:
+      - task --list
+    silent: true
+
+  setup:
+    desc: Install the project dependencies and the git hooks
+    cmds:
+      - uv sync --locked
+      - pre-commit install
+
+  lint:
+    desc: Run every pre-commit hook on the whole repository
+    cmds:
+      - pre-commit run --all-files
+
+  test:
+    desc: Run the test suite
+    cmds:
+      - uv run pytest {{.CLI_ARGS}}
+
+  coverage:
+    desc: Run the tests and measure their line and branch coverage
+    cmds:
+      - uv run pytest --cov --cov-report=term --cov-report=html --cov-report=xml {{.CLI_ARGS}}
+
+  coverage:summary:
+    desc: Print the summary of the last coverage run
+    cmds:
+      - uv run coverage report
+
+  release:
+    desc: Bump, commit and tag a release, then ask before pushing
+    interactive: true
+    cmds:
+      - scripts/release.sh {{.CLI_ARGS}}
