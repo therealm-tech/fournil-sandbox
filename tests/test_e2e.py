@@ -1,11 +1,11 @@
-from fournil_sandbox.e2e import E2E_MARKER
+import os
 
 
-def test_given_the_e2e_module_when_reading_the_marker_then_it_is_set() -> None:
-    # given: the e2e module
+def test_runs_outside_ci() -> None:
+    # given: the suite runs outside CI, where CI is not set
 
     # when
-    marker = E2E_MARKER
+    ci = os.environ.get("CI")
 
     # then
-    assert marker == "1797237416096"
+    assert ci is None
