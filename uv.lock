@@ -127,7 +127,7 @@ wheels = [
 
 [[package]]
 name = "fournil-sandbox"
-version = "0.1.0"
+version = "0.29954022.0"
 source = { editable = "." }
 dependencies = [
     { name = "typer" },
