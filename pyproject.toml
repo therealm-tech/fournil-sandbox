@@ -1,6 +1,6 @@
 [project]
 name = "fournil-sandbox"
-version = "0.1.0"
+version = "0.29954022.0"
 description = "Sample command-line tool for fournil's end-to-end tests"
 readme = "README.md"
 license = "Apache-2.0"
